@@ -42,3 +42,12 @@ The ESP32 development board, pH interface module, and solar charging/power modul
 ## Work log and evidence
 
 For review, log work sessions with the date, actual duration, specific task, outcome, and evidence (such as a design screenshot, test result, file/commit, or photograph). Do not estimate or claim hours that were not actually spent and recorded.
+
+
+## Funding BOM
+
+The funding-specific BOM is at [`bom.csv`](bom.csv) and totals **USD $60.38**. It is limited to custom PCB fabrication and excludes ready-made modules (ESP32 development board, pH interface module, and solar power/charging module). The separate [`hardware/BOM.csv`](hardware/BOM.csv) is the overall prototype inventory and is not the funding BOM.
+
+## Journal
+
+See [`progress/project-journal.md`](progress/project-journal.md) for evidence-linked reconstructed project notes. Reconstructed notes are not represented as tracked hours; only verified actual time should be entered as tracked.
