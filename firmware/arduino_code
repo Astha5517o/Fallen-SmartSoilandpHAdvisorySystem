@@ -1,0 +1,287 @@
+#include <BLEDevice.h>
+#include <BLEServer.h>
+#include <BLEUtils.h>
+#include <BLE2902.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <OneWire.h>
+#include <DallasTemperature.h>
+
+// ---------------- BLE UUIDs ----------------
+#define BLE_DEVICE_NAME        "FarmerBuddy_SmartSoil"
+#define SERVICE_UUID           "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+#define CONTROL_CHAR_UUID      "6e400002-b5a3-f393-e0a9-e50e24dcca9e"
+#define TELEMETRY_CHAR_UUID    "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
+
+BLEServer* pServer = nullptr;
+BLECharacteristic* pTelemetryChar = nullptr;
+BLECharacteristic* pControlChar = nullptr;
+
+bool bleConnected = false;
+bool oldBleConnected = false;
+String oledState = "IDLE";
+
+const unsigned long BLE_NOTIFY_INTERVAL_MS = 2500;
+unsigned long lastBleNotifyTime = 0;
+
+// ---------------- OLED Config ----------------
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
+#define SCREEN_ADDRESS 0x3C
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+// ---------------- Pins (No Buzzer) ----------------
+#define ONE_WIRE_BUS 4       // DS18B20 data pin (4.7k pull-up to 3V3)
+#define SOIL_MOISTURE_PIN 34 // Capacitive soil moisture pin (ADC1)
+#define GREEN_LED_PIN 27     // D27: Healthy / OK
+#define RED_LED_PIN 25       // D25: Dry / Alert
+
+// ---------------- Soil Calibration ----------------
+const int DRY_VALUE = 3100;
+const int WET_VALUE = 1200;
+const int DRY_THRESHOLD_PCT = 35;
+
+OneWire oneWire(ONE_WIRE_BUS);
+DallasTemperature sensors(&oneWire);
+
+bool oledOk = false;
+int tempDeviceCount = 0;
+
+// ---------------- BLE Callbacks ----------------
+class SmartSoilServerCallbacks : public BLEServerCallbacks {
+  void onConnect(BLEServer* server) override {
+    bleConnected = true;
+    Serial.println("BLE Connected!");
+  }
+
+  void onDisconnect(BLEServer* server) override {
+    bleConnected = false;
+    Serial.println("BLE Disconnected!");
+  }
+};
+
+class ControlCallbacks : public BLECharacteristicCallbacks {
+  void onWrite(BLECharacteristic* pChar) override {
+    String val = String(pChar->getValue().c_str());
+    val.trim();
+    val.toUpperCase();
+    if (val.length() > 0) {
+      oledState = val;
+      Serial.println("App set OLED state: " + oledState);
+    }
+  }
+};
+
+// ---------------- Cute Face Functions ----------------
+void drawSproutBuddy() {
+  if (!oledOk) return;
+  display.clearDisplay();
+
+  display.drawLine(64, 16, 64, 6, SSD1306_WHITE);
+  display.fillEllipse(56, 7, 7, 3, SSD1306_WHITE);
+  display.fillEllipse(72, 7, 7, 3, SSD1306_WHITE);
+
+  display.fillCircle(44, 32, 6, SSD1306_WHITE);
+  display.fillCircle(84, 32, 6, SSD1306_WHITE);
+  display.fillCircle(42, 30, 2, SSD1306_BLACK);
+  display.fillCircle(82, 30, 2, SSD1306_BLACK);
+
+  display.fillRoundRect(22, 39, 9, 4, 2, SSD1306_WHITE);
+  display.fillRoundRect(97, 39, 9, 4, 2, SSD1306_WHITE);
+  display.drawLine(58, 44, 64, 48, SSD1306_WHITE);
+  display.drawLine(64, 48, 70, 44, SSD1306_WHITE);
+
+  display.display();
+}
+
+void drawThirstyFace() {
+  if (!oledOk) return;
+  display.clearDisplay();
+
+  display.fillCircle(42, 28, 9, SSD1306_WHITE);
+  display.fillCircle(86, 28, 9, SSD1306_WHITE);
+  display.fillTriangle(30, 17, 53, 17, 30, 28, SSD1306_BLACK);
+  display.fillTriangle(75, 17, 98, 17, 98, 28, SSD1306_BLACK);
+
+  display.drawCircle(64, 51, 7, SSD1306_WHITE);
+  display.fillRect(55, 51, 18, 10, SSD1306_BLACK);
+
+  display.fillCircle(109, 24, 3, SSD1306_WHITE);
+  display.fillTriangle(106, 23, 112, 23, 109, 17, SSD1306_WHITE);
+
+  display.display();
+}
+
+void drawStateBanner(const String& state, float tempC, int moisturePct, bool isDry) {
+  if (!oledOk) return;
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+
+  display.setCursor(0, 2);
+  display.print("STATE: ");
+  display.println(state);
+  display.drawLine(0, 13, 128, 13, SSD1306_WHITE);
+
+  display.setCursor(0, 22);
+  display.print("Moisture: ");
+  display.print(moisturePct);
+  display.println("%");
+
+  display.setCursor(0, 35);
+  display.print("Temp: ");
+  if (tempDeviceCount == 0 || tempC == DEVICE_DISCONNECTED_C) {
+    display.println("N/A");
+  } else {
+    display.print(tempC, 1);
+    display.println(" C");
+  }
+
+  display.setCursor(0, 50);
+  display.println(isDry ? "ALERT: Soil Dry (D25)" : "STATUS: OK (D27)");
+
+  display.display();
+}
+
+int readSoilMoisturePercent(int &rawOut) {
+  long sum = 0;
+  const int samples = 10;
+  for (int i = 0; i < samples; i++) {
+    sum += analogRead(SOIL_MOISTURE_PIN);
+    delay(8);
+  }
+  rawOut = sum / samples;
+  int pct = map(rawOut, DRY_VALUE, WET_VALUE, 0, 100);
+  return constrain(pct, 0, 100);
+}
+
+void initBLE() {
+  BLEDevice::init(BLE_DEVICE_NAME);
+  pServer = BLEDevice::createServer();
+  pServer->setCallbacks(new SmartSoilServerCallbacks());
+
+  BLEService* pService = pServer->createService(SERVICE_UUID);
+
+  pControlChar = pService->createCharacteristic(
+    CONTROL_CHAR_UUID,
+    BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR
+  );
+  pControlChar->setCallbacks(new ControlCallbacks());
+
+  pTelemetryChar = pService->createCharacteristic(
+    TELEMETRY_CHAR_UUID,
+    BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY
+  );
+  pTelemetryChar->addDescriptor(new BLE2902());
+
+  pService->start();
+
+  BLEAdvertising* pAdvertising = BLEDevice::getAdvertising();
+  pAdvertising->addServiceUUID(SERVICE_UUID);
+  pAdvertising->setScanResponse(true);
+  pAdvertising->setMinPreferred(0x06);
+  pAdvertising->setMinPreferred(0x12);
+  BLEDevice::startAdvertising();
+
+  Serial.println("BLE advertising started: FarmerBuddy_SmartSoil");
+}
+
+void pushBleTelemetry(float tempC, int moisturePct, int rawAdc, bool isDry) {
+  if (!bleConnected || pTelemetryChar == nullptr) return;
+
+  bool tempValid = !(tempDeviceCount == 0 || tempC == DEVICE_DISCONNECTED_C || tempC == 85.0f);
+  String tempJson = tempValid ? String(tempC, 2) : "null";
+
+  // Includes common key aliases so the app parser matches moisture, temp, and pH/mV fields
+  String json = "{";
+  json += "\"device\":\"FarmerBuddy_SmartSoil\",";
+  json += "\"moisture\":" + String(moisturePct) + ",";
+  json += "\"moisturePercent\":" + String(moisturePct) + ",";
+  json += "\"soilMoisture\":" + String(moisturePct) + ",";
+  json += "\"rawAdc\":" + String(rawAdc) + ",";
+  json += "\"adc\":" + String(rawAdc) + ",";
+  json += "\"temp\":" + tempJson + ",";
+  json += "\"temperature\":" + tempJson + ",";
+  json += "\"temperatureC\":" + tempJson + ",";
+  json += "\"ph\":null,";
+  json += "\"mv\":null,";
+  json += "\"isDry\":" + String(isDry ? "true" : "false") + ",";
+  json += "\"state\":\"" + oledState + "\",";
+  json += "\"greenLedD27\":" + String(isDry ? "0" : "1") + ",";
+  json += "\"redLedD25\":" + String(isDry ? "1" : "0");
+  json += "}";
+
+  pTelemetryChar->setValue(json.c_str());
+  pTelemetryChar->notify();
+  Serial.println("BLE TX: " + json);
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(200);
+
+  pinMode(GREEN_LED_PIN, OUTPUT);
+  pinMode(RED_LED_PIN, OUTPUT);
+  digitalWrite(GREEN_LED_PIN, LOW);
+  digitalWrite(RED_LED_PIN, LOW);
+
+  analogReadResolution(12);
+
+  Wire.begin(21, 22);
+  if (display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    oledOk = true;
+    drawSproutBuddy();
+  }
+
+  sensors.begin();
+  tempDeviceCount = sensors.getDeviceCount();
+
+  initBLE();
+  delay(1000);
+}
+
+void loop() {
+  if (!bleConnected && oldBleConnected) {
+    delay(250);
+    BLEDevice::startAdvertising();
+    oldBleConnected = false;
+  }
+  if (bleConnected && !oldBleConnected) {
+    oldBleConnected = true;
+  }
+
+  float tempC = DEVICE_DISCONNECTED_C;
+  if (tempDeviceCount > 0) {
+    sensors.requestTemperatures();
+    tempC = sensors.getTempCByIndex(0);
+  }
+
+  int rawSoil = 0;
+  int moisturePct = readSoilMoisturePercent(rawSoil);
+  bool isDry = (moisturePct < DRY_THRESHOLD_PCT);
+
+  if (oledState == "ALERT") {
+    isDry = true;
+  }
+
+  digitalWrite(GREEN_LED_PIN, isDry ? LOW : HIGH);
+  digitalWrite(RED_LED_PIN, isDry ? HIGH : LOW);
+
+  if (bleConnected && (millis() - lastBleNotifyTime >= BLE_NOTIFY_INTERVAL_MS)) {
+    lastBleNotifyTime = millis();
+    pushBleTelemetry(tempC, moisturePct, rawSoil, isDry);
+  }
+
+  if (oledState != "IDLE") {
+    drawStateBanner(oledState, tempC, moisturePct, isDry);
+    delay(1500);
+  } else if (isDry) {
+    drawThirstyFace();
+    delay(1500);
+  } else {
+    drawSproutBuddy();
+    delay(1500);
+  }
+}
