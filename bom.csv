@@ -1,0 +1,2 @@
+Item,Specification,Quantity,Unit cost USD,Total USD,Funding scope / evidence
+Custom PCB fabrication,Custom designed PCB fabrication for the soil moisture temperature and pH advisory system,1,60.38,60.38,Requested funding item; excludes off-the-shelf ESP32 development board pH interface and solar charging module
