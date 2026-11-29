@@ -31,3 +31,14 @@ I used EasyEDA to draw the schematic and create the first PCB layout. I also gen
   ## 3D assemble
   <img width="495" height="506" alt="image" src="https://github.com/user-attachments/assets/d16251d1-3c01-4214-9a34-a23602992913" />
 <img width="461" height="478" alt="image" src="https://github.com/user-attachments/assets/443e2649-2673-414f-a4d1-22a26749b2f5" />
+
+
+## Funding scope and bill of materials
+
+The funding request is for the project's own PCB fabrication and the design-specific parts that are needed to assemble and test that board. It is not a request to purchase the entire prototype or to fund ready-made development/interface/power modules as custom PCB components.
+
+The ESP32 development board, pH interface module, and solar charging/power module are off-the-shelf modules and are identified as such in the hardware BOM; they are excluded from the custom PCB funding scope. The hardware BOM is a prototype inventory list, not the funding-cost total. Please use the separately submitted funding BOM (USD $60.38) as the requested amount, and reconcile its individual lines to that total before submission.
+
+## Work log and evidence
+
+For review, log work sessions with the date, actual duration, specific task, outcome, and evidence (such as a design screenshot, test result, file/commit, or photograph). Do not estimate or claim hours that were not actually spent and recorded.
