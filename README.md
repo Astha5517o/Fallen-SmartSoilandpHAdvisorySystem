@@ -51,7 +51,7 @@ For review, log work sessions with the date, actual duration, specific task, out
 
 ## Funding BOM
 
-The funding-specific BOM is at [`bom.csv`](bom.csv) and totals **USD $60.38**. It is limited to custom PCB fabrication and excludes ready-made modules (ESP32 development board, pH interface module, and solar power/charging module). The separate [`hardware/BOM.csv`](hardware/BOM.csv) is the overall prototype inventory and is not the funding BOM.
+The funding-specific BOM is at [`bom.csv`] and totals **USD $58.33**. It is limited to custom PCB fabrication and excludes ready-made modules (ESP32 development board, pH interface module, and solar power/charging module). The separate [`hardware/BOM.csv`] is the overall prototype inventory and is not the funding BOM.
 
 ## Journal
 
