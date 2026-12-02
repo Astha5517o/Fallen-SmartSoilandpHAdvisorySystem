@@ -22,8 +22,7 @@ I used EasyEDA to draw the schematic and create the first PCB layout. I also gen
 
 ### PCB
 
-<img width="423" height="465" alt="image" src="https://github.com/user-attachments/assets/43128236-0ce4-4356-815a-79d6c0dcb8b1" />
-<img width="1024" height="1024" alt="image_e8252926-8e0f-4241-837f-663801945a1b" src="https://github.com/user-attachments/assets/f68780ed-ee33-4df8-9106-5f8f3f03c617" />
+<img width="556" height="478" alt="image" src="https://github.com/user-attachments/assets/306148a9-a2e7-4be2-b697-3deeddada427" />
 
 
 - [PCB design notes](hardware/Pcb/README.md)
