@@ -33,9 +33,9 @@ I used EasyEDA to draw the schematic and create the first PCB layout. I also gen
   ## 3D assemble
 
 <img width="415" height="444" alt="image" src="https://github.com/user-attachments/assets/623955ae-d608-4558-8964-4d8596168cb9" />
+<img width="592" height="512" alt="image" src="https://github.com/user-attachments/assets/c028c5a2-347e-48ec-a6ea-0a5b983f8ecf" />
 
-  <img width="495" height="506" alt="image" src="https://github.com/user-attachments/assets/d16251d1-3c01-4214-9a34-a23602992913" />
-<img width="461" height="478" alt="image" src="https://github.com/user-attachments/assets/443e2649-2673-414f-a4d1-22a26749b2f5" />
+  
 
 
 ## Funding scope and bill of materials
