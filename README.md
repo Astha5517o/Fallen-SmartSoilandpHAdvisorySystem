@@ -1,57 +1,42 @@
-# What is SMART SOIL – Soil & pH Advisory System and How to use it:
+# SMART SOIL — Soil Moisture & pH Advisory System
 
-It is a device which is uses different sensors such as soil moisture , temperature and ph sesnsor to gather data of the farm then send it to the ESP32 from it data transfers to the app I build farmerbuddy which uses the live data and make the advisory and consultant system work. And the oled system embeded in it allows farmer to feel it like a empathetical companion. This makes the device more genuine and the feautres in app make this project even more stronger. You can see app and its features here: https://farmerbuddy.ai.studio
+SMART SOIL is an ESP32-based soil-monitoring prototype. It is being developed to collect soil-moisture, temperature and pH readings and pass them to the Farmer Buddy app for farmer-facing guidance.
 
-## Why I made it?
-The farmers have alot of hardships to deal with like soil, plant health and financial issue but they don't have anyone to get a right advice from and then take the next procedures which are safe and based on the real  data of their field. So for all these problem the solution is my device or gadget I am building it allows all live data collected and send to the ai app which runs a advisory and consultant mechanism based on current condition of farm and guide the farmer at each step. I add features such as voice assistant, plant and soil scanning, weather detection and other features to make the farmer to feel free to ask anything and get right steps. So it is not just a gadget it is a Genuine Buddy for the farmer.
+The prototype is still under development. PCB design exports are not proof that the board has been manufactured or electrically validated.
 
-## Why I started this
+## Project overview
 
-I wanted to make something that can be useful for farmers and also help in avoiding unnecessary irrigation. I first thought about a simple moisture alert device, but later I started adding temperature and pH so that the system can give more context about the soil.
+- Controller: ESP32 development board (exact 30-pin USB Type-C compatible model is still to be confirmed).
+- Sensors: capacitive soil-moisture sensor, DS18B20 temperature probe and pH electrode/interface module.
+- Local interface: 0.96-inch SSD1306 OLED, status LEDs and buzzer.
+- Phone connection: Bluetooth Low Energy (BLE), subject to end-to-end testing.
+- App: Farmer Buddy prototype.
 
-I am still learning electronics and PCB design, so I am documenting the changes and checking the circuit step by step instead of saying that it is already finished.
+## Hardware and sourcing documents
 
-## Design progress
-
-I used EasyEDA to draw the schematic and create the first PCB layout. I also generated a 3D view to check the placement of the main components.
-
-### Schematic
-<img width="1174" height="575" alt="image" src="https://github.com/user-attachments/assets/e145027f-9013-42ac-935c-198eb02d53d5" />
-
-- [Schematic notes and pending checks](hardware/schematic/README.md)
-
-### PCB
-
-<img width="610" height="392" alt="image" src="https://github.com/user-attachments/assets/f91fb29b-fdfc-4c7a-a85a-95f84cbbbbbd" />
-
-
-- [PCB design notes](hardware/Pcb/README.md)
 - [Hardware overview](hardware/README.md)
-- [Bill of Materials](hardware/BOM.csv)
-
-  ## 3D assemble
-
-<img width="781" height="512" alt="image" src="https://github.com/user-attachments/assets/bcce2c75-7d19-4690-9534-fb1e9f897114" />
-
-
-  
-
-
-## Funding scope and bill of materials
-
-The funding request is for the project's own PCB fabrication and the design-specific parts that are needed to assemble and test that board. It is not a request to purchase the entire prototype or to fund ready-made development/interface/power modules as custom PCB components.
-
-The ESP32 development board, pH interface module, and solar charging/power module are off-the-shelf modules and are identified as such in the hardware BOM; they are excluded from the custom PCB funding scope. The hardware BOM is a prototype inventory list, not the funding-cost total. Please use the separately submitted funding BOM (USD $60.38) as the requested amount, and reconcile its individual lines to that total before submission.
-
-## Work log and evidence
-
-For review, log work sessions with the date, actual duration, specific task, outcome, and evidence (such as a design screenshot, test result, file/commit, or photograph). Do not estimate or claim hours that were not actually spent and recorded.
-
+- [Editable EasyEDA backup and PCB exports](hardware/)
+- [Schematic files and checks](hardware/schematic/README.md)
+- [PCB files and enclosure preparation](hardware/pcb/README.md)
+- [Prototype procurement BOM — Quartz Components + pH buffers](hardware/BOM_Procurement_Quartz_2026-12-03.csv)
+- [Procurement notes, pricing assumptions and blockers](hardware/BOM_README.md)
 
 ## Funding BOM
 
-The funding-specific BOM is at [`bom.csv`] and totals **USD $58.33**. It is limited to custom PCB fabrication and excludes ready-made modules (ESP32 development board, pH interface module, and solar power/charging module). The separate [`hardware/BOM.csv`] is the overall prototype inventory and is not the funding BOM.
+The root [bom.csv](bom.csv) is kept separate for the Fallen funding scope and currently lists custom PCB fabrication only. It excludes ready-made ESP32 development boards, pH interface modules and other off-the-shelf modules. Do not use the prototype procurement BOM as the Fallen funding-cost total; it includes retail modules and calibration materials that are not custom PCB fabrication.
 
-## Journal
+The funding amount and PCB manufacturing quote must be reconciled against the final board size, manufacturer, shipping and any applicable taxes before resubmission.
 
-See [`progress/project-journal.md`](progress/project-journal.md) for evidence-linked reconstructed project notes. Reconstructed notes are not represented as tracked hours; only verified actual time should be entered as tracked.
+## Important unresolved checks
+
+1. Confirm an ESP32-WROOM-32 30-pin USB Type-C development board that physically matches the PCB footprint. The Quartz 30-pin WROOM listing found during sourcing is Micro-USB, not Type-C.
+2. Reconcile the pH module footprint and protect the ESP32 ADC input from the module's possible 0–5V analog output.
+3. Replace or verify the DS18B20 footprint/connector because the selected waterproof probe is a cabled assembly, not a bare TO-92 component.
+4. Confirm the buzzer footprint against the selected two-wire buzzer.
+5. Review battery charging, protection and regulated power delivery before battery operation.
+6. Run and save ERC/DRC reports and physically check all component dimensions before fabrication.
+7. Design and verify the enclosure only after the actual modules and connector locations are confirmed.
+
+## Work log
+
+Record actual session duration, specific work completed, outcomes and contemporaneous evidence. Do not add reconstructed or estimated time to tracked-hour totals.
