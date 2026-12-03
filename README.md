@@ -1,57 +1,62 @@
-# What is SMART SOIL – Soil & pH Advisory System and How to use it:
+# SMART SOIL — Soil Moisture & pH Advisory System
 
-It is a device which is uses different sensors such as soil moisture , temperature and ph sesnsor to gather data of the farm then send it to the ESP32 from it data transfers to the app I build farmerbuddy which uses the live data and make the advisory and consultant system work. And the oled system embeded in it allows farmer to feel it like a empathetical companion. This makes the device more genuine and the feautres in app make this project even more stronger. You can see app and its features here: https://farmerbuddy.ai.studio
+SMART SOIL is an ESP32-based soil-monitoring prototype intended to collect soil-moisture, temperature and pH-interface readings and pass them to the Farmer Buddy app for farmer-facing guidance.
 
-## Why I made it?
-The farmers have alot of hardships to deal with like soil, plant health and financial issue but they don't have anyone to get a right advice from and then take the next procedures which are safe and based on the real  data of their field. So for all these problem the solution is my device or gadget I am building it allows all live data collected and send to the ai app which runs a advisory and consultant mechanism based on current condition of farm and guide the farmer at each step. I add features such as voice assistant, plant and soil scanning, weather detection and other features to make the farmer to feel free to ask anything and get right steps. So it is not just a gadget it is a Genuine Buddy for the farmer.
+The project is still under development. PCB files in this repository are design exports, not proof that the board has been manufactured or electrically validated.
 
-## Why I started this
+## Project overview
 
-I wanted to make something that can be useful for farmers and also help in avoiding unnecessary irrigation. I first thought about a simple moisture alert device, but later I started adding temperature and pH so that the system can give more context about the soil.
+- **Controller:** ESP32 development board (the exact 30-pin board/footprint must be checked against the physical unit).
+- **Sensors:** capacitive soil-moisture sensor, DS18B20 temperature probe and an external pH probe/interface.
+- **Local interface:** 0.96-inch SSD1306 OLED, status LEDs and buzzer.
+- **Phone connection:** Bluetooth Low Energy (BLE), subject to firmware and end-to-end testing.
+- **App:** [Farmer Buddy preview](https://farmerbuddy.ai.studio).
 
-I am still learning electronics and PCB design, so I am documenting the changes and checking the circuit step by step instead of saying that it is already finished.
+## Hardware design files
 
-## Design progress
+See [hardware/README.md](hardware/README.md) for the current hardware status and [hardware/pcb/README.md](hardware/pcb/README.md) for the PCB export inventory, dimensions and mechanical-design notes.
 
-I used EasyEDA to draw the schematic and create the first PCB layout. I also generated a 3D view to check the placement of the main components.
+### PCB exports (3 December 2026)
 
-### Schematic
-<img width="1174" height="575" alt="image" src="https://github.com/user-attachments/assets/e145027f-9013-42ac-935c-198eb02d53d5" />
+- EasyEDA backup archive: [hardware/BackupProjects_astha5517o_personal_1_20261203.zip](hardware/BackupProjects_astha5517o_personal_1_20261203.zip)
+- PCB 3D OBJ export archive: [hardware/pcb/OBJ_PCB_Smart-soil-and-ai-ph-advisory-system_3_2026-12-03.zip](hardware/pcb/OBJ_PCB_Smart-soil-and-ai-ph-advisory-system_3_2026-12-03.zip)
+- PCB PDF, PNG and SVG: [hardware/pcb/](hardware/pcb/)
+- Pick-and-place export: [hardware/pcb/PickAndPlace_PCB_Smart-soil-and-ai-ph-advisory-system_3_2026-12-03.csv](hardware/pcb/PickAndPlace_PCB_Smart-soil-and-ai-ph-advisory-system_3_2026-12-03.csv)
 
-- [Schematic notes and pending checks](hardware/schematic/README.md)
+### Schematic exports (3 December 2026)
 
-### PCB
+- [Schematic PDF](hardware/schematic/Schematic_Smart-soil-and-ai-ph-advisory-system_2026-12-03.pdf)
+- [Schematic SVG](hardware/schematic/Schematic_Smart-soil-and-ai-ph-advisory-system_2026-12-03.svg)
+- [Schematic notes](hardware/schematic/README.md)
 
-<img width="610" height="392" alt="image" src="https://github.com/user-attachments/assets/f91fb29b-fdfc-4c7a-a85a-95f84cbbbbbd" />
+**Manufacturing file status:** A current Gerber ZIP is not present in the repository tree at this revision. Export a fresh Gerber ZIP from the same EasyEDA PCB revision after the final electrical and mechanical checks. Do not use the OBJ ZIP as a manufacturing file.
 
+## Bill of materials
 
-- [PCB design notes](hardware/Pcb/README.md)
-- [Hardware overview](hardware/README.md)
-- [Bill of Materials](hardware/BOM.csv)
+- [Hardware BOM export (2 December 2026)](hardware/BOM_Smart-soil-and-ai-ph-advisory-system_2026-12-02.csv)
+- [Funding BOM](bom.csv)
 
-  ## 3D assemble
+The hardware BOM is an exported design/component list. It is not yet reconciled with the 3 December pick-and-place file. The funding BOM currently contains a single $60.38 line, while older README text had conflicting totals. Treat the funding total as **pending reconciliation** until each requested item, quantity, supplier quote, shipping and tax is checked against the current funding scope.
 
-<img width="781" height="512" alt="image" src="https://github.com/user-attachments/assets/bcce2c75-7d19-4690-9534-fb1e9f897114" />
+## Firmware and app status
 
+The [firmware folder](firmware/README.md) currently documents planned functions; it explicitly states that a complete tested firmware release is not yet included. Do not describe BLE/app integration as complete until the latest hardware and firmware have been tested together.
 
-  
+## Mechanical enclosure
 
+The enclosure has not yet been designed or verified. The next stage is to import the current PCB assembly into a parametric CAD tool, check the real component heights and connector access, then design and export individual enclosure parts and a complete assembly. See [PCB and enclosure notes](hardware/pcb/README.md).
 
-## Funding scope and bill of materials
+## Validation still required before fabrication
 
-The funding request is for the project's own PCB fabrication and the design-specific parts that are needed to assemble and test that board. It is not a request to purchase the entire prototype or to fund ready-made development/interface/power modules as custom PCB components.
-
-The ESP32 development board, pH interface module, and solar charging/power module are off-the-shelf modules and are identified as such in the hardware BOM; they are excluded from the custom PCB funding scope. The hardware BOM is a prototype inventory list, not the funding-cost total. Please use the separately submitted funding BOM (USD $60.38) as the requested amount, and reconcile its individual lines to that total before submission.
+1. Confirm the exact ESP32 development-board model and its physical dimensions, header pitch and USB-C location.
+2. Reconcile the 2 December BOM with the 3 December pick-and-place export and schematic.
+3. Verify the footprints for the battery holder/connection, pH interface, moisture sensor and temperature probe against the actual purchased parts.
+4. Review the pH-interface output voltage and protect the ESP32 ADC input as required by the actual module.
+5. Verify battery charging, cell protection and regulated supply architecture. Do not connect a cell or solar panel directly to the ESP32.
+6. Run and save ERC and DRC reports; inspect the Gerber preview and drill files.
+7. Check the enclosure clearance, display window, USB-C access, probe cable exits, mounting and splash protection.
+8. Test the assembled prototype and record measured results.
 
 ## Work log and evidence
 
-For review, log work sessions with the date, actual duration, specific task, outcome, and evidence (such as a design screenshot, test result, file/commit, or photograph). Do not estimate or claim hours that were not actually spent and recorded.
-
-
-## Funding BOM
-
-The funding-specific BOM is at [`bom.csv`] and totals **USD $58.33**. It is limited to custom PCB fabrication and excludes ready-made modules (ESP32 development board, pH interface module, and solar power/charging module). The separate [`hardware/BOM.csv`] is the overall prototype inventory and is not the funding BOM.
-
-## Journal
-
-See [`progress/project-journal.md`](progress/project-journal.md) for evidence-linked reconstructed project notes. Reconstructed notes are not represented as tracked hours; only verified actual time should be entered as tracked.
+Use [progress/work-log-template.md](progress/work-log-template.md) for future sessions. Record actual work, duration and contemporaneous evidence. Reconstructed notes must remain labelled as reconstructed and must not be added to tracked-hour totals.
