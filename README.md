@@ -17,12 +17,13 @@ I used EasyEDA to draw the schematic and create the first PCB layout. I also gen
 
 ### Schematic
 <img width="1174" height="575" alt="image" src="https://github.com/user-attachments/assets/e145027f-9013-42ac-935c-198eb02d53d5" />
+<img width="930" height="512" alt="image" src="https://github.com/user-attachments/assets/dc0e6cfb-90b3-403e-bc8f-dcf2998b5d68" />
 
 - [Schematic notes and pending checks](hardware/schematic/README.md)
 
 ### PCB
 
-<img width="610" height="392" alt="image" src="https://github.com/user-attachments/assets/f91fb29b-fdfc-4c7a-a85a-95f84cbbbbbd" />
+<img width="1177" height="559" alt="image" src="https://github.com/user-attachments/assets/85fa8151-c8dd-4c2a-9327-386dc6becfbc" />
 
 
 - [PCB design notes](hardware/Pcb/README.md)
@@ -31,7 +32,7 @@ I used EasyEDA to draw the schematic and create the first PCB layout. I also gen
 
   ## 3D assemble
 
-<img width="781" height="512" alt="image" src="https://github.com/user-attachments/assets/bcce2c75-7d19-4690-9534-fb1e9f897114" />
+<img width="1359" height="731" alt="image" src="https://github.com/user-attachments/assets/70bd1dfa-c4c6-4a70-a1eb-8b8f47eb61bd" />
 
 
   
