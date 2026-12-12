@@ -30,11 +30,17 @@ I used EasyEDA to draw the schematic and create the first PCB layout. I also gen
 - [Hardware overview](hardware/README.md)
 - [Bill of Materials](hardware/BOM.csv)
 
-  ## 3D assemble
+  ## 3D CAD enclosure — Revision 4
+
+**Editable parametric source code:** [FarmerBuddy_Rev4_build123d.py](hardware/CAD/FarmerBuddy_Rev4_build123d.py)
+
+**KernelCAD project (Revision 4):** https://app.kernelcad.com/p/Tofk9WJ5?version=4
+
+The enclosure source defines the base, main lid with branding badge, and removable 18650 battery hatch. It includes openings for the capacitive soil-moisture sensor, adjacent temperature probe, pH probe, OLED, status LEDs, USB-C ports, TP4056 indicator lights, slide switch, and solar-panel lead.
+
+The STEP/STL/GLB exports are available from the KernelCAD project. This Python build123d file is the editable source used to generate the CAD; it is not a native Fusion 360 (.f3d), FreeCAD (.FCStd), or Onshape document.
 
 <img width="831" height="505" alt="image" src="https://github.com/user-attachments/assets/156d517c-5124-4f6c-9212-e9ef83eabf22" />
-
-https://app.kernelcad.com/p/Tofk9WJ5?version=3&show_electronics=1&utm_source=chatgpt.com
   
 
 
