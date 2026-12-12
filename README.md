@@ -34,7 +34,7 @@ I used EasyEDA to draw the schematic and create the first PCB layout. I also gen
 
 <img width="1359" height="731" alt="image" src="https://github.com/user-attachments/assets/70bd1dfa-c4c6-4a70-a1eb-8b8f47eb61bd" />
 
-
+https://app.kernelcad.com/p/Tofk9WJ5?version=3&show_electronics=1&utm_source=chatgpt.com
   
 
 
