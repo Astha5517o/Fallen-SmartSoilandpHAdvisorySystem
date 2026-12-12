@@ -16,14 +16,14 @@ I am still learning electronics and PCB design, so I am documenting the changes 
 I used EasyEDA to draw the schematic and create the first PCB layout. I also generated a 3D view to check the placement of the main components.
 
 ### Schematic
-<img width="1174" height="575" alt="image" src="https://github.com/user-attachments/assets/e145027f-9013-42ac-935c-198eb02d53d5" />
+<img width="621" height="419" alt="image" src="https://github.com/user-attachments/assets/38dc8a89-0010-4ddb-ac85-745e02266d5c" />
 <img width="930" height="512" alt="image" src="https://github.com/user-attachments/assets/dc0e6cfb-90b3-403e-bc8f-dcf2998b5d68" />
 
 - [Schematic notes and pending checks](hardware/schematic/README.md)
 
 ### PCB
 
-<img width="1177" height="559" alt="image" src="https://github.com/user-attachments/assets/85fa8151-c8dd-4c2a-9327-386dc6becfbc" />
+<img width="855" height="440" alt="image" src="https://github.com/user-attachments/assets/d0d653e2-6a62-4a22-a3d1-529dce359578" />
 
 
 - [PCB design notes](hardware/Pcb/README.md)
@@ -32,7 +32,7 @@ I used EasyEDA to draw the schematic and create the first PCB layout. I also gen
 
   ## 3D assemble
 
-<img width="1359" height="731" alt="image" src="https://github.com/user-attachments/assets/70bd1dfa-c4c6-4a70-a1eb-8b8f47eb61bd" />
+<img width="831" height="505" alt="image" src="https://github.com/user-attachments/assets/156d517c-5124-4f6c-9212-e9ef83eabf22" />
 
 https://app.kernelcad.com/p/Tofk9WJ5?version=3&show_electronics=1&utm_source=chatgpt.com
   
